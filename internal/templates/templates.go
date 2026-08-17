@@ -1,6 +1,6 @@
 package main
 
-var templates = map[string]string{
+var Scripts = map[string]string{
 	"template1": `#!/bin/bash
 	echo "Template 1"
 	date
