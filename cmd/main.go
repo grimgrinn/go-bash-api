@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"go-bash-api/internal/api"
+	"go-bash-api/internal/config"
 	"log"
 	"net/http"
 	"os"
@@ -12,11 +13,15 @@ import (
 )
 
 func main() {
+	cfg := config.Load()
+
+	createHandler := api.CreateHandler(cfg)
+
 	servers := []*http.Server{
-		makeServer(":8080", map[string]http.HandlerFunc{
-			"/create": api.CreateHandler,
+		makeServer(":"+cfg.PortCreate, map[string]http.HandlerFunc{
+			"/create": createHandler,
 		}),
-		makeServer(":8081", map[string]http.HandlerFunc{
+		makeServer(":"+cfg.PortCallback, map[string]http.HandlerFunc{
 			"/callback": api.CallbackHandler,
 		}),
 	}
@@ -62,20 +67,3 @@ func runServer(srv *http.Server) {
 		log.Fatalf("Server %s failed: %v", srv.Addr, err)
 	}
 }
-
-// func createHandler(w http.ResponseWriter, r *http.Request) {
-// 	if r.Method != http.MethodPost {
-// 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
-// 		return
-// 	}
-// 	w.WriteHeader(http.StatusOK)
-// 	json.NewEncoder(w).Encode(map[string]string{"status": "ok"})
-// }
-
-// func callbackHandler(w http.ResponseWriter, r *http.Request) {
-// 	if r.Method != http.MethodPost {
-// 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
-// 		return
-// 	}
-// 	w.WriteHeader(http.StatusOK)
-// }
