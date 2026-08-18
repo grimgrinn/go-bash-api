@@ -2,7 +2,7 @@ package main
 
 import (
 	"context"
-	"encoding/json"
+	"go-bash-api/internal/api"
 	"log"
 	"net/http"
 	"os"
@@ -14,10 +14,10 @@ import (
 func main() {
 	servers := []*http.Server{
 		makeServer(":8080", map[string]http.HandlerFunc{
-			"/create": createHandler,
+			"/create": api.CreateHandler,
 		}),
 		makeServer(":8081", map[string]http.HandlerFunc{
-			"/callback": callbackHandler,
+			"/callback": api.CallbackHandler,
 		}),
 	}
 
@@ -63,19 +63,19 @@ func runServer(srv *http.Server) {
 	}
 }
 
-func createHandler(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
-	w.WriteHeader(http.StatusOK)
-	json.NewEncoder(w).Encode(map[string]string{"status": "ok"})
-}
+// func createHandler(w http.ResponseWriter, r *http.Request) {
+// 	if r.Method != http.MethodPost {
+// 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+// 		return
+// 	}
+// 	w.WriteHeader(http.StatusOK)
+// 	json.NewEncoder(w).Encode(map[string]string{"status": "ok"})
+// }
 
-func callbackHandler(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
-	w.WriteHeader(http.StatusOK)
-}
+// func callbackHandler(w http.ResponseWriter, r *http.Request) {
+// 	if r.Method != http.MethodPost {
+// 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+// 		return
+// 	}
+// 	w.WriteHeader(http.StatusOK)
+// }

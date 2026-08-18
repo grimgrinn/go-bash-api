@@ -1,4 +1,4 @@
-package main
+package templates
 
 var Scripts = map[string]string{
 	"template1": `#!/bin/bash

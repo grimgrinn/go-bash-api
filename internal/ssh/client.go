@@ -6,7 +6,7 @@ import (
 	"golang.org/x/crypto/ssh"
 )
 
-func Runommand(host, user, password, command string) error {
+func RunCommand(host, user, password, command string) error {
 	config := &ssh.ClientConfig{
 		User: user,
 		Auth: []ssh.AuthMethod{
@@ -28,5 +28,4 @@ func Runommand(host, user, password, command string) error {
 	defer session.Close()
 
 	return session.Run(command)
-
 }
